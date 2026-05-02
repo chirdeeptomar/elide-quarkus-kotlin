@@ -1,4 +1,4 @@
-# elide-kotlin
+# Elide with Quarkus + Kotlin
 
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
@@ -10,6 +10,25 @@ You can run your application in dev mode that enables live coding using:
 
 ```shell script
 ./gradlew quarkusDev
+```
+
+Sample Request
+
+```shell script
+
+curl -s -X POST http://localhost:8080/api/v1/book \                                                   ─╯
+-H "Content-Type: application/vnd.api+json" \
+-H "Accept: application/vnd.api+json" \
+-d '{
+      "data": {
+            "type": "book",
+            "attributes": {
+            "title": "The Pragmatic Programmer",
+            "author": "Andy Hunt",
+            "isbn": "978-0-13-595705-9"
+          }
+      }
+    }'
 ```
 
 > **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
